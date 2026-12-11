@@ -84,7 +84,6 @@ $("#mobileMenu").addEventListener("click", () => $("#sidebar").classList.toggle(
 $("#closeModal").addEventListener("click", closeModal);
 $("#modalBackdrop").addEventListener("click", event => { if (event.target === $("#modalBackdrop")) closeModal(); });
 $("#dismissNotice").addEventListener("click", () => {
-  $("#noticeDismissed").hidden = true;
   $("#dismissNotice").dataset.dismissed = "true";
   $(".notice").hidden = true;
 });
