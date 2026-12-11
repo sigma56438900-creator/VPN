@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090812">
+  <meta name="description" content="Sigma VPN Control — панель управления VPN-инфраструктурой. Демонстрационная версия.">
+  <title>Sigma VPN Control</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="Sigma VPN Control">
+        <span class="brand-mark"><span></span><span></span><span></span></span>
+        <span class="brand-copy"><strong>SIGMA</strong><small>VPN CONTROL</small></span>
+      </a>
+
+      <div class="workspace-label">WORKSPACE</div>
+      <nav class="main-nav" aria-label="Основная навигация">
+        <button class="nav-item active" data-view="overview"><span class="nav-icon">▦</span>Обзор</button>
+        <button class="nav-item" data-view="servers"><span class="nav-icon">◈</span>Серверы <span class="nav-count">0</span></button>
+        <button class="nav-item" data-view="profiles"><span class="nav-icon">⌘</span>Профили</button>
+        <button class="nav-item" data-view="users"><span class="nav-icon">◎</span>Пользователи</button>
+        <button class="nav-item" data-view="analytics"><span class="nav-icon">▥</span>Статистика</button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="sidebar-status">
+          <span class="status-dot"></span>
+          <div><strong>DEMO MODE</strong><small>API не подключён</small></div>
+        </div>
+        <button class="nav-item" data-view="settings"><span class="nav-icon">⚙</span>Настройки</button>
+        <div class="profile-mini">
+          <div class="avatar">S</div>
+          <div><strong>Sigma Admin</strong><small>Локальный просмотр</small></div>
+          <span class="more">···</span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Открыть меню">☰</button>
+        <div class="breadcrumbs"><span>Workspace</span><b>/</b><strong id="crumb">Обзор</strong></div>
+        <div class="top-actions">
+          <span class="demo-pill"><i></i> ДЕМО-РЕЖИМ</span>
+          <button class="icon-button" id="helpBtn" aria-label="Информация">?</button>
+          <div class="top-avatar">S</div>
+        </div>
+      </header>
+
+      <div class="page-wrap">
+        <section class="page-heading">
+          <div>
+            <div class="eyebrow">CONTROL CENTER <span></span> 01 / 06</div>
+            <h1 id="pageTitle">Обзор системы</h1>
+            <p id="pageSubtitle">Состояние инфраструктуры Sigma VPN в одном месте.</p>
+          </div>
+          <button class="primary-button" id="addServerBtn"><span>＋</span> Добавить сервер</button>
+        </section>
+
+        <section class="notice">
+          <div class="notice-symbol">!</div>
+          <div><strong>Серверная часть ещё не подключена</strong><p>Это интерактивный макет панели. Здесь пока нет действующих VPN-серверов, пользователей или реальной генерации ключей.</p></div>
+          <button class="notice-close" id="dismissNotice" aria-label="Скрыть уведомление">×</button>
+        </section>
+
+        <section class="metric-grid" aria-label="Основные показатели">
+          <article class="metric-card">
+            <div class="metric-top"><span>СЕРВЕРЫ</span><span class="metric-icon purple">◈</span></div>
+            <div class="metric-value">0 <small>/ 3</small></div>
+            <div class="metric-foot"><span class="muted-dot"></span>Инфраструктура не настроена</div>
+          </article>
+          <article class="metric-card">
+            <div class="metric-top"><span>АКТИВНЫЕ ПОДКЛЮЧЕНИЯ</span><span class="metric-icon blue">⌁</span></div>
+            <div class="metric-value">0</div>
+            <div class="metric-foot"><span class="muted-dot"></span>Нет подключённых клиентов</div>
+          </article>
+          <article class="metric-card">
+            <div class="metric-top"><span>ВЫДАНО ПРОФИЛЕЙ</span><span class="metric-icon pink">⌘</span></div>
+            <div class="metric-value" id="profileCount">0</div>
+            <div class="metric-foot"><span class="muted-dot"></span>Демо-профили не являются ключами</div>
+          </article>
+          <article class="metric-card">
+            <div class="metric-top"><span>ДОСТУПНОСТЬ API</span><span class="metric-icon amber">⌗</span></div>
+            <div class="metric-value compact">Не подключён</div>
+            <div class="metric-foot"><span class="warning-dot"></span>Ожидает сервер управления</div>
+          </article>
+        </section>
+
+        <section class="content-grid">
+          <article class="panel server-panel">
+            <div class="panel-heading">
+              <div><h2>Локации серверов</h2><p>Планируемые точки присутствия</p></div>
+              <button class="text-button" data-view="servers">Все серверы <span>↗</span></button>
+            </div>
+            <div class="location-list" id="locationList">
+              <div class="location-row">
+                <div class="country-symbol germany"><span></span><span></span><span></span></div>
+                <div class="location-name"><strong>Германия</strong><small>Frankfurt am Main</small></div>
+                <div class="location-protocol">Hysteria2 / VLESS</div>
+                <div class="location-state"><i></i> Не настроен</div>
+              </div>
+              <div class="location-row">
+                <div class="country-symbol france"><span></span><span></span><span></span></div>
+                <div class="location-name"><strong>Франция</strong><small>Paris</small></div>
+                <div class="location-protocol">Hysteria2 / VLESS</div>
+                <div class="location-state"><i></i> Не настроен</div>
+              </div>
+              <div class="location-row">
+                <div class="country-symbol netherlands"><span></span><span></span><span></span></div>
+                <div class="location-name"><strong>Нидерланды</strong><small>Amsterdam</small></div>
+                <div class="location-protocol">Hysteria2 / VLESS</div>
+                <div class="location-state"><i></i> Не настроен</div>
+              </div>
+            </div>
+            <div class="panel-footnote"><span class="legend-dot"></span>Локации — план проекта, не реальные серверы.</div>
+          </article>
+
+          <article class="panel activity-panel">
+            <div class="panel-heading"><div><h2>События</h2><p>Последние действия панели</p></div><span class="live-label"><i></i> ЛОКАЛЬНО</span></div>
+            <div class="activity-list" id="activityList">
+              <div class="empty-activity"><span>⌁</span><strong>Пока нет событий</strong><small>Действия в демо-панели появятся здесь.</small></div>
+            </div>
+          </article>
+        </section>
+
+        <section class="bottom-grid">
+          <article class="panel quick-panel">
+            <div class="panel-heading"><div><h2>Быстрые действия</h2><p>Инструменты управления проектом</p></div></div>
+            <div class="quick-actions">
+              <button class="quick-action" id="createProfileBtn"><span class="quick-icon violet">⌘</span><span><strong>Создать профиль</strong><small>Демо-запись без ключа</small></span><b>→</b></button>
+              <button class="quick-action" id="configureApiBtn"><span class="quick-icon blue">⌁</span><span><strong>Настроить API</strong><small>Посмотреть план интеграции</small></span><b>→</b></button>
+              <button class="quick-action" id="securityBtn"><span class="quick-icon rose">◇</span><span><strong>Безопасность</strong><small>Правила хранения секретов</small></span><b>→</b></button>
+            </div>
+          </article>
+          <article class="panel roadmap-panel">
+            <div class="panel-heading"><div><h2>Этапы запуска</h2><p>Что потребуется для настоящего VPN</p></div><span class="progress-label">1 / 4</span></div>
+            <div class="progress-track"><span></span></div>
+            <div class="roadmap-list">
+              <div class="roadmap-item done"><i>✓</i><span><strong>Панель управления</strong><small>Демонстрационный интерфейс</small></span><em>Готово</em></div>
+              <div class="roadmap-item current"><i>2</i><span><strong>Сервер управления</strong><small>API и защищённое хранилище</small></span><em>Следующий этап</em></div>
+              <div class="roadmap-item"><i>3</i><span><strong>VPN-узлы</strong><small>Реальные серверы и UDP</small></span></div>
+              <div class="roadmap-item"><i>4</i><span><strong>Интеграция приложения</strong><small>Автовыдача конфигураций</small></span></div>
+            </div>
+          </article>
+        </section>
+
+        <footer class="footer"><span>© 2026 SIGMA VPN CONTROL</span><span>BUILD 0.1.0 <i></i> DEMO ENVIRONMENT</span></footer>
+      </div>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="modalBackdrop" hidden>
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-head"><div><span class="eyebrow">SIGMA CONTROL</span><h2 id="modalTitle">Окно</h2></div><button class="icon-button" id="closeModal" aria-label="Закрыть">×</button></div>
+      <div id="modalBody"></div>
+    </section>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="./app.js"></script>
+</body>
+</html>
